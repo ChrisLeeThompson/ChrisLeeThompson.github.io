@@ -1,7 +1,7 @@
 ---
 title: Hydra Bio Cryo Utilities
 breadcrumbs: false
-version: "3.0.6"
+version: "3.1.0"
 repo: Hydra_Bio_Cryo_Utilities
 ---
 

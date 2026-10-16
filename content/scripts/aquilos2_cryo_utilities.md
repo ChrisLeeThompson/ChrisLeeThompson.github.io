@@ -1,7 +1,7 @@
 ---
 title: Aquilos 2 Cryo Utilities
 breadcrumbs: false
-version: "3.0.6"
+version: "3.1.0"
 repo: Aquilos2_Cryo_Utilities
 ---
 
