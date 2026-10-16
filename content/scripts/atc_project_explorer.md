@@ -1,7 +1,7 @@
 ---
 title: ATC Project Explorer
 breadcrumbs: false
-version: "1.5.0"
+version: "1.6.0"
 repo: ATC_Project_Explorer
 ---
 
@@ -161,13 +161,29 @@ The Image Viewer shows images from the site's logged image directories, such as 
 
 The Select Image Directory combobox, in the collapsible left-side panel, lists the site's image directories. Each image from a selected directory will be displayed in the image area.
 
-Click the image filename to open its containing directory. Check the Show Graphics checkbox to show available graphics overlaid on the image, such as pattern positions derived from the metadata. The current image number out of the total number of images in the directory is displayed to the right of the Show Graphics checkbox.
+Click the image filename to open its containing directory. Check the Show graphics checkbox to show available graphics overlaid on the image, such as pattern positions derived from the metadata. The current image number out of the total number of images in the directory is displayed to the right of the Show graphics checkbox.
 
-The mouse scroll-wheel can be used to zoom in and out of the image. The Previous and Next buttons can be used to cycle through the images, and the zoom value is preserved between images. Click the Reset view button in the bottom-right corner to reset the view.
+The mouse scroll-wheel can be used to zoom in and out of the image. The Previous and Next buttons can be used to cycle through the images, and the zoom value is preserved between images. Click the Reset view button in the bottom-right corner to reset the view. A scale bar in the bottom-left corner of the image tracks the zoom level for images that record a pixel size.
+
+#### Image Opacity
+
+{{< img src="/atc_project_explorer/atc_project_explorer_image_viewer_3.png" caption="Image Viewer with opacity adjusted to show the next image with overlaid milling pattern graphics." alt="ATC Project Explorer Image Viewer and opacity slider." width="90%" >}}
 
 The opacity sliders can be used to reveal the previous or next image.
 
-{{< img src="/atc_project_explorer/atc_project_explorer_image_viewer_3.png" caption="Image Viewer with opacity adjusted to show the next image with overlaid milling pattern graphics." alt="ATC Project Explorer Image Viewer and opacity slider." width="90%" >}}
+#### Histogram and Ruler
+
+Check the Show histogram checkbox to open a histogram of the image's pixel values beside the image. Drag the two lines, the black point and the white point, to adjust the displayed brightness and contrast. The value box on each line shows its pixel value and doubles as a drag handle. Adjusted levels carry over when cycling through images with Previous and Next. Click Reset above the histogram, or select a different image directory, to return to the image's own value range. Levels change only the display, never the file, and color images are always shown at their own range.
+
+Click the ruler button, above the Reset view button, to turn on the ruler tool. The ruler is available only for images whose metadata records a pixel size.
+
+To draw the ruler, click a point on the image, then click a second point. A preview line follows the cursor between the two clicks, and the finished ruler is labeled with its length. Drag either endpoint to adjust it, or drag the label to move the whole ruler. Dragging anywhere else still pans the image. Hold Shift or Ctrl while placing or dragging an endpoint to lock the ruler to the horizontal or vertical, whichever is closer.
+
+One ruler is shown at a time. Click the ruler button again to turn the tool off and clear the ruler, then turn it back on to draw a new one. Moving to another image clears the ruler but leaves the tool on.
+
+The ruler measures the apparent length in the image plane and does not correct for stage tilt. On an image acquired at a tilt, features perpendicular to the tilt axis appear foreshortened, and the ruler reports that foreshortened length rather than the true length.
+
+{{< img src="/atc_project_explorer/atc_project_explorer_image_viewer_6.png" caption="Image Viewer with the histogram panel open and a ruler measuring the lamella width." alt="ATC Project Explorer Image Viewer with histogram and ruler." width="90%" >}}
 
 ### Site Parameters
 
