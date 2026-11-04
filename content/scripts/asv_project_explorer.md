@@ -1,7 +1,7 @@
 ---
 title: ASV Project Explorer
 breadcrumbs: false
-version: "1.7.1"
+version: "1.8.0"
 repo: ASV_Project_Explorer
 ---
 
@@ -13,7 +13,7 @@ Latest version: {{< version-badge >}}
 
 [Auto Slice and View (ASV)](https://www.thermofisher.com/us/en/home/electron-microscopy/products/software-em-3d-vis/auto-slice-view-4-software.html) is a Thermo Fisher Scientific (TFS) software application that is used to perform automated focused ion beam (FIB) serial sectioning.
 
-ASV Project Explorer is a Python UI that parses, processes, and displays information from Auto Slice and View project files. The UI includes plots of common metadata vs. slice index, searchable image metadata, a full-resolution image viewer, live updates from an active ASV project directory, and a single image metadata reader.
+ASV Project Explorer is a Python UI that parses and displays information from Auto Slice and View project files. The UI includes plots of common metadata vs. slice index, searchable image metadata, a full-resolution image viewer, live updates from an active ASV project directory, and a single image metadata reader.
 
 The project data can be helpful for tracking a project's progress, analyzing data quality, and troubleshooting ASV project issues.
 
@@ -47,7 +47,7 @@ The ASV Project Explorer application window has two main tabs: the ASV Project M
 
 The ASV Project Metadata tab contains the bulk of the application, and it is where an ASV project directory is loaded and explored. Most of the following sections are dedicated to this tab.
 
-The ASV Project Metadata tab has two subtabs. They are the Plots tab and the Project Parameters tab. The Plots tab is where the metadata vs. slice index plots can be displayed. The Project Parameters tab shows the parameters that were used in the project.
+The ASV Project Metadata tab has two subtabs: Plots and Project Parameters. The Plots tab is where the metadata vs. slice index plots can be displayed. The Project Parameters tab shows the parameters that were used in the project.
 
 The [Single Image Metadata](#single-image-metadata) tab has a simple UI to view and search the metadata in a single image (`.tif` or `.png`).
 
@@ -82,7 +82,7 @@ If you load the `.json` file without the project directory, project images may n
 
 After a project is loaded, several panels are arranged vertically on the right side of the Plots tab. The Plot Selection panel is the main entry point for exploring the data.
 
-The Plot Selection panel contains four comboboxes and three buttons. The Display button displays the currently selected plot(s), the Clear button removes all displayed plots, and the Export Plots button exports all displayed plots. 
+The Plot Selection panel contains four comboboxes and three buttons. The Display button displays the currently selected plot(s), the Clear button removes all displayed plots, and the Export Plots button exports all displayed plots.
 
 The export includes a `.csv`, `.png`, and `.svg` file for each displayed plot. In addition, a `.csv` file containing the Step's Execution History is exported. This can be helpful when exploring the plot data and auto functions performed for each slice.
 
@@ -131,7 +131,7 @@ Auto-update can be helpful when monitoring an active ASV project.
 
 {{< img src="/asv_project_explorer/asv_project_explorer_plot_detail.png" caption="A plot with a slice index selected." alt="ASV Project Explorer plot with slice index selected" width="90%" >}}
 
-Each plot displays the image slice index on the x-axis and image metadata on the y-axis, and includes several interactive features.
+Each plot displays the image slice index on the x-axis and image metadata on the y-axis.
 
 The start and end slice indices are adjustable to display a custom range of slices. Uncheck the Trend Line checkbox to hide the trend line and the statistics box, which shows the average, slope, and R-squared for numeric plots, or the average cycle time for datetime plots.
 
@@ -147,7 +147,7 @@ Click the close button in the upper-right corner to close a plot.
 
 The collapsible Slice Data panel is displayed on the left side of the Plots tab. When a point is selected in a plot, data associated with the selected slice is displayed in the Slice Data panel.
 
-The Slice Data panel has three main sections. They are:
+The Slice Data panel has three main sections:
 
 1. Image Preview
 2. Slice Execution History
@@ -159,7 +159,7 @@ The Slice Data panel has three main sections. They are:
 
 The image preview section displays the selected slice's thumbnail image. Click the image filename to open its containing directory. The slice's site name, step name, and detector name are shown below the image filename.
 
-Click the Prev. or Next buttons to step through the slice indices in the selected plot.
+Click the Prev. or Next button to step through the slice indices in the selected plot.
 
 Click the Full Resolution button to open the image in a new window at full resolution.
 
@@ -192,25 +192,40 @@ The Image Metadata section shows the metadata contained in the selected slice's 
 
 {{< img src="/asv_project_explorer/asv_project_explorer_full_resolution_2.png" caption="The Full Resolution window displays a selected slice image in full resolution." alt="ASV Project Explorer Full Resolution window." width="90%" >}}
 
-On the left side of the window is a modified, collapsible Slice Data panel. In addition to the image information shown in the main window's Slice Data panel, this panel shows the plot type/title associated with the selected slice and the slice's y-axis value. The Previous and Next buttons can be used to step through the slices in the selected plot.
+On the left side of the window is a modified, collapsible Slice Data panel. In addition to the image information shown in the main window's Slice Data panel, this panel shows the title of the plot associated with the selected slice and the slice's y-axis value. The Previous and Next buttons can be used to step through the slices in the selected plot.
 
 The center of the window shows the image at full resolution. Use the Matplotlib controls or the mouse scroll-wheel to zoom in and out. Left-click and drag to pan, and double-left-click to reset the zoom. The zoom level is preserved between images as you click the Previous and Next buttons.
 
 In the upper-right corner of the window is a Histogram button. Click this button to show or hide the collapsible histogram panel. Drag the upper and lower handles in the histogram to adjust the image's displayed pixel values. To invert the image, drag the upper handle below the lower handle, or the lower handle above the upper handle.
 
-The image is downsampled while zooming, panning, or adjusting the histogram to reduce lag.
-
 Multiple Full Resolution windows can be opened at the same time. For example, a slice selected in one plot can be compared side by side with a slice selected in another plot.
+
+With Link Slice Selection enabled, every open Full Resolution window follows the selected slice, while each window keeps its own zoom and pan.
+
+### Ruler and Scale Bar
+
+{{< columns >}}
+    {{< column >}}
+        {{< img src="/asv_project_explorer/asv_project_explorer_ruler_cropped.png" caption="Ruler button and zoom level displayed in the Matplotlib toolbar." alt="ASV Project Explorer ruler and zoom level." width="90%" >}}
+    {{< /column >}}
+    {{< column >}}
+        {{< img src="/asv_project_explorer/asv_project_explorer_scale-bar_cropped.png" caption="Scale bar overlaid on the image." alt="ASV Project Explorer scale bar." width="90%" >}}
+    {{< /column >}}
+{{< /columns >}}
+
+Click the Ruler button in the Matplotlib toolbar, then click two points on the image to measure the distance between them. Drag either end or the label to move the ruler, and hold Shift or Ctrl while dragging to lock it horizontal or vertical. Turning the Ruler button off (click a second time) clears the ruler. The ruler reads in physical units when the image records its pixel size, and in pixels otherwise.
+
+The current zoom level is shown to the right of the toolbar buttons. At 100%, one image pixel fills one screen pixel.
+
+A scale bar is overlaid in the bottom-left corner of the image whenever the image records its pixel size.
 
 ## Project Parameters
 
 {{< img src="/asv_project_explorer/asv_project_explorer_project_parameters_1.png" caption="The Project Parameters tab." alt="ASV Project Explorer Project Parameters tab" width="90%" >}}
 
-The Project Parameters tab is the second subtab in the ASV Project Metadata tab.
-
 The Project Parameters tab shows a series of cards arranged horizontally. Each card displays data parsed from the project's `Project.AsvProject` file. The data shows the user-facing parameters and their values, including those for each recipe and step.
 
-Note that the data does not show when or by how much the parameter values were changed; the values are as they were when the project was parsed.
+Note that the data does not show when or by how much the parameter values were changed; only the values at the time the project was parsed are shown.
 
 With that in mind, it can be helpful to search the project parameters for information such as the depth or pattern type used in the milling recipe, or the parameters used for an auto function.
 
@@ -232,6 +247,4 @@ At the top of the config file, there are a few parameters that can be edited, su
 
 The `MetadataToPlotConfig` section contains the categories of metadata and plot types shown in the Select Plots combobox. Note that if the metadata is not found in the images, the plot type is not shown in the combobox.
 
-Editing the list of metadata categories and plot types is relatively simple, but this aspect of the script needs to be updated to be more user-friendly.
-
-Note that most plot types require an integer or float value in their metadata parameter. Temperatures are also supported and are used by the cryo stage and cryo shield temperature plots. String-value plots can be added as well --- ion source species is one example that is already included.
+Note that most plot types require an integer or float value in their metadata parameter. Temperatures are also supported and are used by the cryo stage and cryo shield temperature plots. String-value plots can be added as well. Ion source species is one example that is already included.
