@@ -1,7 +1,7 @@
 ---
 title: ATC Project Explorer
 breadcrumbs: false
-version: "1.6.0"
+version: "1.6.1"
 repo: ATC_Project_Explorer
 ---
 
@@ -13,7 +13,7 @@ Latest version: {{< version-badge >}}
 
 AutoTEM Cryo (ATC) is a Thermo Fisher Scientific (TFS) software application that is used to automatically prepare cryo lamellae. AutoTEM Cryo is most often used with the TFS Aquilos 2, Hydra Bio, and Arctis microscopes.
 
-ATC Project Explorer is a Python UI that parses, processes, and displays information from AutoTEM Cryo project files. The UI includes plots with project data, such as mean durations, and an image viewer to browse images logged during lamellae production.
+ATC Project Explorer is a Python UI that parses and displays information from AutoTEM Cryo project files. The UI includes plots with project data, such as mean durations, and an image viewer to browse images logged during lamellae production.
 
 The project information can be helpful when developing ATC templates, troubleshooting issues with lamellae production, and understanding more about how ATC makes lamellae.
 
@@ -26,7 +26,7 @@ The script's requirements differ from the standard list under [Requirements](/sc
 * Matplotlib 3.8.1+
 * NumPy 2.2.5+
 * Pillow 10.1+
-* tifffile 2025.3.13+ (optional; used for TIFF metadata in image overlays and the site position montage)
+* tifffile 2025.3.13+ (optional; used for TIFF metadata in image overlays and the relative site position montage)
 
 AutoScript is not required to run this script, but all of these packages are included with the AutoScript 4.14 environment, so no additional dependencies are needed if the script is run with AutoScript.
 
@@ -62,11 +62,11 @@ If you load the `.json` file without the project directory, project images may n
 
 When project data is loaded, the Global Project Data page is displayed first.
 
-On the right side of the window, in the Site Selection groupbox, use the combobox to select the Global Project Data page or a lamella site in the project. The Previous and Next buttons can be used to move through the sites, and the Open In New Window button will open the selected site in a new window.
+On the right side of the window, in the Site Selection groupbox, use the combobox to select the Global Project Data page or a lamella site in the project. The Previous and Next buttons can be used to move through the sites, and the Open In New Window button opens the selected site in a new window.
 
 The project title and currently selected site are shown at the top of the UI. Click the project title to open its directory.
 
-The Global Project Data page has four main panels/groupboxes. They are:
+The Global Project Data page has four main groupboxes:
 
 1. Global Statistics
 2. Site Previews
@@ -100,11 +100,11 @@ The Site Previews groupbox displays a card for each lamella site in the project.
 
 The Site Durations plot displays the total duration for each site and the durations for each recipe in a site.
 
-ATC has three main recipes when creating a lamella. These are Preparation, Milling, and Thinning. The lamella placement duration is separated from the Preparation duration as this is one of the few activities that is not automated.
+ATC creates a lamella with three main recipes: Preparation, Milling, and Thinning. The lamella placement duration is separated from the Preparation duration as this is one of the few activities that is not automated.
 
 Hover the mouse cursor over a recipe section to see its total duration and the durations of each activity in the recipe. Click any of the recipe durations or lamella site names to open the associated lamella page.
 
-The checkboxes to the left of the site names can be checked or unchecked to add or remove the sites from the global statistics calculations.
+Use the checkboxes to the left of the site names to add or remove the sites from the global statistics calculations.
 
 ### Relative Site Positions
 
@@ -116,7 +116,7 @@ The Relative Site Positions plot displays images (when available) from the tiles
 
 {{< img src="/atc_project_explorer/atc_project_explorer_lamella_page_1.png" caption="The lamella site page." alt="ATC Project Explorer lamella site page." width="90%" >}}
 
-The lamella site page (or selected site page) has six main panels/groupboxes. They are:
+The lamella site page (or selected site page) has six main groupboxes:
 
 1. Site Statistics
 2. Site Preview
@@ -151,19 +151,19 @@ The Pattern Viewer shows the relative sizes and positions of the site's milling 
 
 The collapsible left-side panel shows data related to the selected pattern(s). The right-side buttons can be used to select patterns associated with the site's activities. Patterns can also be selected by clicking them in the graphics area.
 
-The mouse scroll-wheel can be used to zoom in and out of the graphic, and the Reset view button (bottom-right corner) will reset the view.
+Use the mouse scroll-wheel to zoom, and click the Reset view button in the bottom-right corner to reset the view.
 
 ### Image Viewer
 
 {{< img src="/atc_project_explorer/atc_project_explorer_image_viewer_5.png" caption="The Image Viewer groupbox." alt="ATC Project Explorer Image Viewer" width="90%" >}}
 
-The Image Viewer shows images from the site's logged image directories, such as the PrecisePositioningLogImages directory. This directory can be helpful as the images show the entire story of the lamella from preparation to final polishing.
+The Image Viewer shows images from the site's logged image directories, such as the PrecisePositioningLogImages directory. This directory is useful because its images show the entire story of the lamella from preparation to final polishing.
 
-The Select Image Directory combobox, in the collapsible left-side panel, lists the site's image directories. Each image from a selected directory will be displayed in the image area.
+The Select Image Directory combobox, in the collapsible left-side panel, lists the site's image directories. Each image from a selected directory will be displayed in the image area. Below the combobox, a searchable tree shows the selected image's metadata.
 
-Click the image filename to open its containing directory. Check the Show graphics checkbox to show available graphics overlaid on the image, such as pattern positions derived from the metadata. The current image number out of the total number of images in the directory is displayed to the right of the Show graphics checkbox.
+Click the image filename to open its containing directory. Check the Show graphics checkbox to show available graphics overlaid on the image, such as pattern positions derived from the metadata. The current image number out of the total number of images in the directory is displayed to the right of the Show histogram checkbox.
 
-The mouse scroll-wheel can be used to zoom in and out of the image. The Previous and Next buttons can be used to cycle through the images, and the zoom value is preserved between images. Click the Reset view button in the bottom-right corner to reset the view. A scale bar in the bottom-left corner of the image tracks the zoom level for images that record a pixel size.
+Use the mouse scroll-wheel to zoom in and out of the image. Click Previous or Next to cycle through the images; the zoom is preserved between them. Click the Reset view button in the bottom-right corner to reset the view. A scale bar in the bottom-left corner of the image tracks the zoom level for images that record a pixel size.
 
 #### Image Opacity
 
@@ -173,7 +173,9 @@ The opacity sliders can be used to reveal the previous or next image.
 
 #### Histogram and Ruler
 
-Check the Show histogram checkbox to open a histogram of the image's pixel values beside the image. Drag the two lines, the black point and the white point, to adjust the displayed brightness and contrast. The value box on each line shows its pixel value and doubles as a drag handle. Adjusted levels carry over when cycling through images with Previous and Next. Click Reset above the histogram, or select a different image directory, to return to the image's own value range. Levels change only the display, never the file, and color images are always shown at their own range.
+Check the Show histogram checkbox to open a histogram of the image's pixel values beside the image. Drag the two lines to adjust the displayed brightness and contrast. The value box on each line shows its pixel value and doubles as a drag handle.
+
+Adjusted levels carry over when cycling through images with Previous and Next. Click Reset above the histogram, or select a different image directory, to return to the image's own value range. Levels change only the display, never the file, and color images are always shown at their own range.
 
 Click the ruler button, above the Reset view button, to turn on the ruler tool. The ruler is available only for images whose metadata records a pixel size.
 
@@ -191,7 +193,7 @@ The ruler measures the apparent length in the image plane and does not correct f
 
 The Site Parameters groupbox shows searchable metadata parsed from the project's `ProjectData.dat` file for the selected lamella site. Recipe-specific data is displayed in its own labeled card.
 
-The information that is shown represents the state of the lamella parameters at the time the lamella site was completed. It does not reflect dynamic changes made while the lamella was being processed --- the data is static, as written to the `ProjectData.dat` file.
+The values are those written to the file when the lamella site was completed. Changes made while the lamella was being processed are not recorded.
 
 ## Config File
 
