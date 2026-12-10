@@ -1,7 +1,7 @@
 ---
 title: Hydra Bio Cryo Utilities
 breadcrumbs: false
-version: "3.1.0"
+version: "3.2.1"
 repo: Hydra_Bio_Cryo_Utilities
 ---
 
@@ -90,7 +90,7 @@ The RT Prep page has two activities that prepare the Hydra Bio for cryo applicat
 1. GIS Purge
 2. Home Stage
 
-{{< img src="/hydra_bio_cryo_utilities/hydra_bio_utilities_rt_prep_1.png" caption="The RT Prep page." alt="The Rt Prep page" width="90%" >}}
+{{< img src="/hydra_bio_cryo_utilities/hydra_bio_utilities_rt_prep_1.png" caption="The RT Prep page." alt="The RT Prep page" width="90%" >}}
 
 ### GIS Purge
 
@@ -119,7 +119,7 @@ The positions in the list are automatically saved between application launches.
 
 To create and save a stage position to the list:
 
-1. With xT Microscope Control, move the stage to the desired position (the default GIS deposition for a specified grid, for example).
+1. With xT Microscope Control, move the stage to the desired position (the GIS deposition position for a grid, for example).
 2. Click the Add Position button.
 3. Name the stage position.
 
@@ -135,7 +135,15 @@ The Sputter Coat activity is modeled after the Microsputter module in the xT Mic
 
 ### GIS Deposition
 
-The GIS Deposition activity drives the stage to a position selected from the Position combobox --- populated with the positions list from the Stage Positions activity --- then inserts the GIS, opens the valve for a set duration, and retracts the GIS.
+{{< img src="/hydra_bio_cryo_utilities/hydra_bio_utilities_cryo_prep_gis_dep_default.png" caption="The GIS Deposition activity with default settings." alt="Cryo prep page default GIS Deposition activity." width="60%" >}}
+
+The GIS Deposition activity drives the stage to a position selected from the Position combobox --- populated with the positions list from the Stage Positions activity --- then inserts the GIS, opens the valve for a set duration, retracts the GIS, and waits for the chamber recovery time.
+
+To scan with the SEM or the FIB while the GIS valve is open, check the Scan During Deposition checkbox.
+
+{{< img src="/hydra_bio_cryo_utilities/hydra_bio_utilities_cryo_prep_gis_dep_scan-during.png" caption="GIS Deposition activity with Scan During Deposition checked." alt="Cryo prep page GIS Deposition activity with Scan During Deposition checked." width="60%" >}}
+
+When checked, the activity's subtitle also shows the beam and its settings: ion species and beam current for the FIB, or high voltage and beam current for the SEM.
 
 ### Home Stage
 
@@ -235,22 +243,24 @@ The Settings page provides access to some of the application's settings and para
 2. Compact Mode
     * Resizes the application window to approximately the size of a quadrant in the xT Microscope Control software.
 3. GIS Gas Port Name
-    * This is a critical setting because it provides the GIS Deposition activity with the object name it needs to control the GIS. The default is the name of the Hydra Bio GIS for cryo applications.
+    * This is a critical setting because it provides the GIS Purge and GIS Deposition activities with the object name they need to control the GIS. The default is the name of the Hydra Bio GIS for cryo applications.
 4. Bulk Sputtering Duration (s)
     * Sets the default duration for the Bulk Sputtering button in the Sputter Coat activity.
 5. Lamella Sputtering Duration (s)
     * Sets the default duration for the Lamella Sputtering button in the Sputter Coat activity.
 6. Restore PFIB Voltage and Current
-    * Restores the original PFIB high voltage, beam current, and on/off state after all Cryo Prep activities have successfully completed.
+    * Restores the original PFIB high voltage and beam current when a Cryo Prep run ends. The beam's on/off state is restored only after a successful run.
 7. Restore PFIB Ion Species
     * Restores the original ion species after all Cryo Prep activities complete.
-8. Zero Tilt Before GIS Deposition
-    * Adds a layer of safety when the stage is moved to GIS deposition positions. If you know the positions are safe to move to, unchecking this feature reduces the time required to reach them.
-9. Move Stage To Original Position
+8. Restore SEM Voltage and Current
+    * Restores the original SEM high voltage and beam current when a Cryo Prep run ends.
+9. Zero Tilt Before Stage Moves
+    * Tilts the stage to 0° before moving to a saved position, then tilts to the position's tilt. If you know the positions are safe to move to, unchecking it reduces the move time.
+10. Move Stage To Original Position
     * Returns the stage to its original position after all of the RT Prep or Cryo Prep activities have successfully completed.
-10. Reset RT Prep Parameters and Reset Cryo Prep Parameters
+11. Reset RT Prep Parameters and Reset Cryo Prep Parameters
     * Reset their respective page activities to application defaults.
-11. Session Log File Size
+12. Session Log File Size
     * Displays the current log file size, so you know when the file should be manually copied and cleared.
-12. Clear Session Log button
+13. Clear Session Log button
     * Deletes the `session_log.jsonl` file.
