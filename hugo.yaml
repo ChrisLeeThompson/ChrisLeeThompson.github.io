@@ -7,6 +7,10 @@ title: Chris's GitHub Page
 # history (fetch-depth: 0) so this works in CI as well as locally.
 enableGitInfo: true
 
+# Publish /robots.txt from layouts/robots.txt, which allows all crawlers and
+# points them at the sitemap.
+enableRobotsTXT: true
+
 module:
   imports:
     - path: github.com/imfing/hextra
